@@ -2,8 +2,7 @@
   "name": "nuxt-app",
   "private": true,
   "scripts": {
-    "build": "nuxt build && npm run build:copy-assets",
-    "build:copy-assets": "mkdir -p .output/public && cp -r .nuxt/dist/client/* .output/public/ && cp -r public/* .output/public/ 2>/dev/null || true",
+    "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -11,13 +10,22 @@
     "slicemachine": "start-slicemachine"
   },
   "devDependencies": {
-    "@nuxtjs/prismic": "^3.0.1",
-    "@slicemachine/adapter-nuxt": "^0.3.10",
-    "@types/node": "^18",
-    "nuxt": "^3.5.2",
-    "slice-machine-ui": "^1.8.0"
+    "@nuxtjs/prismic": "^5.5.0",
+    "@prismicio/client": "^7.23.1",
+    "@slicemachine/adapter-nuxt": "^0.3.100",
+    "@types/node": "^22",
+    "nuxt": "^4.7.1",
+    "slice-machine-ui": "^2.21.7"
   },
-  "dependencies": {
-    "vue-silentbox": "^3.0.4"
+  "engines": {
+    "node": ">=22.21.0"
+  },
+  "overrides": {
+    "@anthropic-ai/claude-agent-sdk": "0.1.77",
+    "zod": "^4.6.6",
+    "tar": "^8.1.7",
+    "readdir-glob": {
+      "minimatch": "^11.0.12"
+    }
   }
 }

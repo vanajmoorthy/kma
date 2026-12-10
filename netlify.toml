@@ -1,21 +1,15 @@
 [build]
   command = "npm run build"
-  publish = ".output/public"
+  publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "22"
   NITRO_PRESET = "netlify"
 
-# Netlify automatically detects Nuxt 3 and enables SSR with the netlify preset
+# Nitro's netlify preset writes static assets to dist/ and a Netlify Function
+# (.netlify/functions-internal/server) that handles every other path ("/*",
+# preferStatic), so no catch-all redirect is needed.
 # IMPORTANT: Disable prerendering in Netlify dashboard: Site settings > Build & deploy > Prerendering
-
-# Redirect all requests to the Netlify function for SSR
-# force = false means static files in .output/public are served directly
-[[redirects]]
-  from = "/*"
-  to = "/.netlify/functions/server"
-  status = 200
-  force = false
 
 [[headers]]
   for = "/*"

@@ -9,3 +9,6 @@ dist
 .DS_Store
 .fleet
 .idea
+.netlify
+Thumbs.db
+desktop.ini
